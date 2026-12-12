@@ -534,6 +534,35 @@ body {
     border: 2px solid rgba(255, 255, 255, 0.5);
 }
 
+.planet-food-rotator {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.planet-food-rotator img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
+    margin-bottom: 0;
+    border: none;
+    opacity: 0;
+    transition: opacity 0.85s ease;
+}
+
+.planet-food-rotator img.is-active {
+    opacity: 1;
+}
+
 .planet-caption {
     font-size: 0.85rem;
     font-weight: 500;
@@ -920,7 +949,13 @@ body {
     border-radius: 15px;
     box-shadow: 0 10px 50px rgba(255, 182, 193, 0.5);
     transform: scale(0.7);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.35s ease;
+}
+
+#modal-img.food-switching,
+#modal-caption.food-switching {
+    opacity: 0 !important;
+    transition: opacity 0.3s ease !important;
 }
 
 #image-modal.show-modal #modal-img {
@@ -3014,11 +3049,14 @@ body {
 }
 
 .video-memories-grid {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 36px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-items: center;
+    gap: 28px;
     width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
 }
 
 .video-memory-card {
@@ -3029,11 +3067,12 @@ body {
 }
 
 .video-memory-card--landscape {
+    grid-column: 1 / -1;
     max-width: 580px;
 }
 
 .video-memory-card--portrait {
-    max-width: 315px;
+    max-width: 295px;
 }
 
 .video-viewport {
@@ -3055,11 +3094,11 @@ body {
 
 /* Rasio presisi sesuai dimensi asli masing-masing video */
 .video-viewport--v1 {
-    aspect-ratio: 1024 / 576;
+    aspect-ratio: 478 / 850;
 }
 
 .video-viewport--v2 {
-    aspect-ratio: 576 / 1024;
+    aspect-ratio: 476 / 848;
 }
 
 .memory-video {
@@ -3140,7 +3179,7 @@ body {
     color: rgba(255, 255, 255, 0.88);
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
     .video-section-heading {
         margin-bottom: 28px;
     }
@@ -3150,6 +3189,7 @@ body {
     }
 
     .video-memories-grid {
+        grid-template-columns: 1fr;
         gap: 32px;
     }
 

@@ -175,7 +175,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "1119";
+        const SECRET_PIN = "1705";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -377,13 +377,19 @@ document.addEventListener("DOMContentLoaded", function () {
     const modalImg = document.getElementById('modal-img');
     const modalIframe = document.getElementById('modal-iframe'); // Panggil elemen iframe
     const modalCaption = document.getElementById('modal-caption');
+    window.modalSedangTampilkanFood = false;
 
     if (daftarFoto.length > 0 && modal && modalImg) {
         daftarFoto.forEach(foto => {
             foto.addEventListener('click', function () {
 
                 // Reset layar setiap kali diklik
-                if (modalCaption) modalCaption.innerText = "";
+                window.modalSedangTampilkanFood = false;
+                modalImg.classList.remove('food-switching');
+                if (modalCaption) {
+                    modalCaption.classList.remove('food-switching');
+                    modalCaption.innerText = "";
+                }
                 modalImg.style.display = 'block'; // Tampilkan foto sebagai default
                 modalIframe.style.display = 'none'; // Sembunyikan musik sebagai default
                 modalIframe.src = ""; // Kosongkan lagu sebelumnya
@@ -417,10 +423,14 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
                 // B. JIKA YANG DIKLIK ADALAH KARTU 3D BIASA (Bukan Lagu)
                 else if (this.classList.contains('planet-card')) {
-                    modalImg.src = this.querySelector('img').src;
+                    const activeImg = this.querySelector('.planet-food-rotator img.is-active') || this.querySelector('img');
+                    if (activeImg) {
+                        modalImg.src = activeImg.src;
+                    }
                     modalImg.style.aspectRatio = "3 / 4";
+                    window.modalSedangTampilkanFood = (this.id === 'favorite-food-card');
 
-                    const customCaption = this.getAttribute('data-caption');
+                    const customCaption = (activeImg && activeImg.getAttribute('data-caption')) || this.getAttribute('data-caption');
                     const teksCaption = customCaption ? customCaption : this.querySelector('.planet-caption').innerText;
                     if (modalCaption) modalCaption.innerText = teksCaption;
                 }
@@ -440,6 +450,39 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    // Rotasi otomatis kartu Favorite Food (Seblak <-> Cumi Asin Sambel Ijo)
+    const foodCard = document.getElementById('favorite-food-card');
+    if (foodCard) {
+        const foodImgs = Array.from(foodCard.querySelectorAll('.planet-food-rotator img'));
+        if (foodImgs.length > 1) {
+            let foodIdx = 0;
+            setInterval(() => {
+                foodImgs[foodIdx].classList.remove('is-active');
+                foodIdx = (foodIdx + 1) % foodImgs.length;
+                const nextImg = foodImgs[foodIdx];
+                nextImg.classList.add('is-active');
+
+                const nextCaption = nextImg.getAttribute('data-caption') || '';
+                if (nextCaption) {
+                    foodCard.setAttribute('data-caption', nextCaption);
+                }
+
+                // Ikut berganti halus jika lightbox sedang membuka kartu Favorite Food
+                if (window.modalSedangTampilkanFood && modal && modal.classList.contains('show-modal') && modalImg) {
+                    modalImg.classList.add('food-switching');
+                    if (modalCaption) modalCaption.classList.add('food-switching');
+                    setTimeout(() => {
+                        if (!window.modalSedangTampilkanFood || !modal.classList.contains('show-modal')) return;
+                        modalImg.src = nextImg.src;
+                        if (modalCaption && nextCaption) modalCaption.innerText = nextCaption;
+                        modalImg.classList.remove('food-switching');
+                        if (modalCaption) modalCaption.classList.remove('food-switching');
+                    }, 300);
+                }
+            }, 3500);
+        }
+    }
+
     const semuaTeksKetikan = document.querySelectorAll('.typing-text');
     semuaTeksKetikan.forEach(el => {
         el.setAttribute('data-teks', el.innerHTML);
@@ -451,6 +494,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function tutupModal() {
     const modal = document.getElementById('image-modal');
     const modalIframe = document.getElementById('modal-iframe');
+    window.modalSedangTampilkanFood = false;
 
     if (modal) {
         modal.classList.remove('show-modal');

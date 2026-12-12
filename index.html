@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday My Love, Vivi!</title>
+    <title>Happy Birthday My Love, Amalia Eka Putri!</title>
     <link rel="stylesheet" href="style.css?v=11">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -13,17 +13,17 @@
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Kasih Putih - Glenn Fredly (Lyrics_Lirik).mp3" type="audio/mpeg">
+        <source src="audio/A Thousand Years - James Arthur _ Lirik Terjemahan.mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
         <p class="now-playing-top">Now Playing</p>
-        <img src="img/3.jpeg" alt="Album Cover" class="album-cover">
+        <img src="img/6.jpeg" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="marquee-wrapper">
-                <p class="song-title">Kasih Putih</p>
+                <p class="song-title">A Thousand Years</p>
             </div>
-            <p class="artist-name">Glenn Fredly</p>
+            <p class="artist-name">James Arthur</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -57,7 +57,7 @@
     <div id="pin-screen" style="display: none;">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya tanggal ultah kamu + tanggal ultah aku yaa.</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan jadian kita yaa.</p>
             <p style="margin-top: 0;">(gamungkin lupa dong)</p>
             <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
         </div>
@@ -86,7 +86,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Everything</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #ffffff; margin-top: -5px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Vivi -</p>
+                Amalia Eka Putri -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini adalah hari yang paling spesial karena di hari ini, semesta membawa kamu ke
                 dunia.</p>
@@ -220,7 +220,7 @@
                     <div class="scroll-unroll-inner">
                         <div class="letter-paper-content">
                             <div class="letter-top-ornament">✦ ♡ ✦</div>
-                            <p class="letter-salutation">Dear Vivi, my favorite person ♡</p>
+                            <p class="letter-salutation">Dear Amalia Eka Putri ♡</p>
 
                             <p class="letter-paragraph">
                                 Hai sayang, <em>happy birthday once again</em>. Jujur waktu nulis surat kecil ini, aku
@@ -274,7 +274,7 @@
 
                             <div class="letter-signoff">
                                 <span class="signoff-label">With all my love,</span>
-                                <span class="signoff-name">Rangga</span>
+                                <span class="signoff-name">Nanda Azhari</span>
                             </div>
                         </div>
                     </div>
@@ -305,31 +305,35 @@
             <div class="solar-system">
                 <div class="orbit-track">
 
-                    <div class="planet-card item1" data-caption="Nasi Ayam Geprek">
-                        <img src="img/favorite-food.jpg" alt="Food">
+                    <div class="planet-card item1" id="favorite-food-card" data-caption="Seblak">
+                        <div class="planet-food-rotator">
+                            <img src="img/favorite-food (2).jpg" alt="Seblak" data-caption="Seblak" class="is-active">
+                            <img src="img/favorite-food.jpg" alt="Cumi Asin Sambel Ijo"
+                                data-caption="Cumi Asin Sambel Ijo">
+                        </div>
                         <p class="planet-caption">Your favorite food</p>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Jus Semangka">
+                    <div class="planet-card item2" data-caption="Kopi Kenangan">
                         <img src="img/favorite-drink.jpg" alt="Drink">
                         <p class="planet-caption">Your favorite drink</p>
                     </div>
 
                     <div class="planet-card item3"
-                        data-embed="https://www.youtube.com/embed/2apFLG2C5E0?si=Y1ZhfYhwHyybFzkN"
-                        data-caption="Mama Lela">
-                        <img src="img/favorite-.jpg" alt="YouTube Video">
+                        data-embed="https://www.youtube.com/embed/Vto2kgrhVHM?si=B4yvUXkJkpZt7sO1"
+                        data-caption="Nadia Omara">
+                        <img src="img/favorite-yt.jpg" alt="YouTube Video">
                         <p class="planet-caption">Your favorite youtube Channel</p>
                     </div>
 
-                    <div class="planet-card item4" data-caption="Rangga">
+                    <div class="planet-card item4" data-caption="Nanda Azhari">
                         <img src="img/favorite-person.jpeg" alt="Person">
                         <p class="planet-caption">Your favorite person</p>
                     </div>
 
                     <div class="planet-card item5"
-                        data-embed="https://open.spotify.com/embed/track/1RaJdXCj61oSRUUciGKoWe?utm_source=generator&si=0d7636ffc722437c"
-                        data-caption="Bergema Sampai Selamanya - Nadhif Basalamah">
+                        data-embed="https://open.spotify.com/embed/track/5g7TAIGfB6vgbaX8AH19FG?utm_source=generator&si=52cdf21f78db4184"
+                        data-caption="Mendua - Astrid">
                         <img src="img/favorite-song.jpg" alt="Favorite Song">
                         <p class="planet-caption">Your favorite song</p>
                     </div>
@@ -387,8 +391,8 @@
             </h2>
 
             <div class="video-memories-grid">
-                <!-- Video 1: Landscape (1024 x 576) -->
-                <figure class="video-memory-card video-memory-card--landscape show-on-scroll">
+                <!-- Video 1: Portrait (478 x 850) -->
+                <figure class="video-memory-card video-memory-card--portrait show-on-scroll">
                     <div class="video-viewport video-viewport--v1">
                         <video class="memory-video" src="video/1.mp4" autoplay muted loop playsinline webkit-playsinline
                             preload="auto"></video>
@@ -409,11 +413,12 @@
                         </button>
                     </div>
                     <figcaption class="video-caption">
-                        Jalan santai di bawah terik pun nggak kerasa capek kalau di sebelahnya ada kamu.
+                        Dari gaya manis sampai pose iseng di depan kamera, setiap ekspresi kamu selalu berhasil bikin
+                        aku jatuh cinta lagi.
                     </figcaption>
                 </figure>
 
-                <!-- Video 2: Portrait (576 x 1024) -->
+                <!-- Video 2: Portrait (476 x 848) -->
                 <figure class="video-memory-card video-memory-card--portrait show-on-scroll">
                     <div class="video-viewport video-viewport--v2">
                         <video class="memory-video" src="video/2.mp4" autoplay muted loop playsinline webkit-playsinline
@@ -435,8 +440,8 @@
                         </button>
                     </div>
                     <figcaption class="video-caption">
-                        Sepedaan pelan lalu menepi buat duduk berdua, hal sesederhana ini yang selalu bikin aku betah
-                        lama-lama sama kamu.
+                        Main filter aneh sambil ketawa-ketawa di meja nongkrong, bukti kalau sama kamu aku nggak pernah
+                        perlu jaim.
                     </figcaption>
                 </figure>
             </div>
@@ -480,7 +485,8 @@
             <hr style="border: 0; border-top: 1px solid rgba(255,182,193,0.3); margin-bottom: 20px;">
             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">Dari orang yang paling bersyukur memilikimu,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Rangga</p>
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Nanda Azhari
+            </p>
 
             <!-- Tombol Tiup Lilin -->
             <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
